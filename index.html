@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>ORBIA | Wireless Headphones &amp; Studio Audio</title>
+    <meta
+      name="description"
+      content="Wireless over-ear headphones built for studio clarity, long battery life, and all-day comfort."
+    />
+    <meta property="og:title" content="ORBIA | Wireless Headphones &amp; Studio Audio" />
+    <meta
+      property="og:description"
+      content="Wireless over-ear headphones built for studio clarity, long battery life, and all-day comfort."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Critical first-paint CSS for fast LCP and zero theme flash */
+      :root {
+        --nv-paper: #F4F3EF;
+        --nv-surface: #EAE8E2;
+        --nv-elevated: #FAF9F6;
+        --nv-ink: #141514;
+        --nv-muted: #585A56;
+        --nv-accent: #1F4E79;
+        --nv-accent-ink: #FAF9F6;
+      }
+      html.dark {
+        --nv-paper: #111211;
+        --nv-surface: #1A1C1A;
+        --nv-elevated: #222422;
+        --nv-ink: #F2F0EB;
+        --nv-muted: #A6A8A2;
+        --nv-accent: #4B89C2;
+        --nv-accent-ink: #0E1216;
+      }
+      html, body {
+        margin: 0;
+        background-color: var(--nv-paper);
+        color: var(--nv-ink);
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        overflow-x: hidden;
+      }
+    </style>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('orbia_theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "ORBIA headphone model catalog entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "collectionTag": { "type": "string", "maxLength": 40 },
+        "price": { "type": "number" },
+        "wasPrice": { "type": "number" },
+        "batteryHours": { "type": "string", "maxLength": 24 },
+        "ancSpec": { "type": "string", "maxLength": 32 },
+        "weightGrams": { "type": "string", "maxLength": 16 }
+      },
+      "required": ["id", "name", "collectionTag", "price"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated shopper profile (PII isolated to owner)",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "OrderRecord": {
+      "title": "OrderRecord",
+      "description": "Concept storefront order summary belonging to a user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["PENDING", "PAID", "CANCELLED"] },
+        "subtotal": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "total": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "status", "subtotal", "total", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable headphone catalog"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-restricted shopper profile"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderRecord" },
+      "description": "Owner-restricted order record"
+    }
+  }
+}

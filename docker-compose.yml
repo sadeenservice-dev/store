@@ -1,0 +1,32 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATABASE_URL: "file:./data/orbia.db"
+      POSTGRES_URL: "postgresql://orbia:orbia@postgres:5432/orbia"
+      STRIPE_SECRET_KEY: "${STRIPE_SECRET_KEY:-}"
+      STRIPE_WEBHOOK_SECRET: "${STRIPE_WEBHOOK_SECRET:-}"
+      ADMIN_PASSCODE: "${ADMIN_PASSCODE:-}"
+    volumes:
+      - orbia_sqlite_data:/app/data
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: orbia
+      POSTGRES_PASSWORD: orbia
+      POSTGRES_DB: orbia
+    ports:
+      - "5432:5432"
+    volumes:
+      - orbia_pg_data:/var/lib/postgresql/data
+
+volumes:
+  orbia_sqlite_data:
+  orbia_pg_data:
