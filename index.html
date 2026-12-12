@@ -53,9 +53,10 @@
     <script>
       (function () {
         try {
+          // Light is the default for everyone. Dark turns on only when the shopper
+          // has explicitly chosen it; a dark system preference is ignored.
           var saved = localStorage.getItem('orbia_theme');
-          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) {
+          if (saved === 'dark') {
             document.documentElement.classList.add('dark');
           }
         } catch (e) {}
